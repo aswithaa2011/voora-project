@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import axios from "axios";
+import API from "../api";
 import { Compass, X, CheckCircle, Scale, CalendarDays } from "lucide-react";
 import Magnetic from "../components/Magnetic";
 
@@ -34,7 +34,7 @@ export default function Residential() {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/projects");
+        const response = await API.get("/projects");
         if (response.data?.success) {
           // Filter to only include residential projects
           const resiOnly = response.data.data.filter(p => 

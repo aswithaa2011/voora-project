@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, Send, CheckCircle } from "lucide-react";
-import axios from "axios";
+import API from "../api";
 import Magnetic from "./Magnetic";
 
 export default function EnquireModal({ isOpen, onClose }) {
@@ -34,7 +34,7 @@ export default function EnquireModal({ isOpen, onClose }) {
 
     setSubmitting(true);
     try {
-      const response = await axios.post("http://localhost:5000/api/enquiries", formData);
+      const response = await API.post("/enquiries", formData);
       if (response.data?.success) {
         setSubmitted(true);
       }

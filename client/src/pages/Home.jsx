@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import axios from "axios";
+import API from "../api";
 import { ArrowRight, Compass, Building, Trophy, ShieldCheck } from "lucide-react";
 import Magnetic from "../components/Magnetic";
 
@@ -49,7 +49,7 @@ export default function Home() {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/projects");
+        const response = await API.get("/projects");
         if (response.data?.success) {
           // Limit to first 3 ongoing projects for display
           setProjects(response.data.data.slice(0, 3));

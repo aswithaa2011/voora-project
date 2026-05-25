@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import API from "../api";
 import { Compass, Phone, Mail, Send, CheckCircle } from "lucide-react";
 import Magnetic from "../components/Magnetic";
 
@@ -41,7 +41,7 @@ export default function Conversation() {
         notes: packagedNotes
       };
 
-      const response = await axios.post("http://localhost:5000/api/enquiries", payload);
+      const response = await API.post("/enquiries", payload);
       if (response.data?.success) {
         setSubmitted(true);
       }
